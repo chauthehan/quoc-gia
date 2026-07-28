@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<!-- saved from url=(0040)https://win16032014.github.io/mycountry/ -->
+<html lang="vi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Việt Nam - Đất Nước Hùng Cường &amp; Vĩ Đại</title>
+    <meta name="description" content="Trang giới thiệu Việt Nam chuyên nghiệp - Lịch sử, Văn hóa, Thiên nhiên và Tương lai">
+    <link rel="stylesheet" href="./vietnam_files/all.min.css">
+    <link href="./vietnam_files/css2" rel="stylesheet">
+    <style>
+        :root {
+            --red: #c8102e;
+            --red-dark: #8b0a1e;
+            --gold: #f4c95d;
+            --gold-light: #fde68a;
+            --gold-dark: #d4a017;
+            --bg-dark: #06000f;
+            --bg-section: rgba(10, 2, 20, 0.85);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: #e8e8e8;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+            z-index: 10001;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        #particles-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        nav {
+            position: fixed;
+            top: 3px;
+            left: 0;
+            right: 0;
+            background: rgba(6, 0, 15, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 10000;
+            padding: 0;
+            border-bottom: 1px solid rgba(244, 201, 93, 0.15);
+            transition: all 0.4s ease;
+        }
+        nav.scrolled {
+            background: rgba(6, 0, 15, 0.95);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+        }
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+        }
+        .nav-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-logo .star {
+            color: var(--gold);
+            font-size: 1.4rem;
+            animation: starPulse 2s ease-in-out infinite;
+        }
+        @keyframes starPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.7; }
+        }
+        .nav-links { display: flex; gap: 8px; }
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 18px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+        .nav-links a:hover { color: var(--gold); background: rgba(244,201,93,0.08); }
+        .nav-links a:hover::after { width: 60%; }
+        .nav-links a.active { color: var(--gold); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        header {
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://z-cdn-media.chatglm.cn/files/69b4dd1d-3e84-4e7f-85f6-8f74ec71cf90.jpg?auth_key=1883341614-801adf700ac543eba76651d4f4f299a7-0-63c9ee79bed11c0d6146bd706cade569') center/cover no-repeat;
+            animation: heroZoom 30s ease-in-out infinite alternate;
+        }
+        @keyframes heroZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(6,0,15,0.5) 0%, rgba(6,0,15,0.7) 40%, rgba(6,0,15,0.95) 100%);
+        }
+        .hero-text { position: relative; z-index: 2; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 24px;
+            border: 1px solid rgba(244,201,93,0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            background: rgba(244,201,93,0.05);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease 0.3s forwards;
+        }
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 12vw, 9rem);
+            color: white;
+            margin-bottom: 0.5rem;
+            letter-spacing: 8px;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeUp 1s ease 0.5s forwards;
+            line-height: 1.1;
+        }
+        .neon-gold {
+            color: var(--gold);
+            text-shadow: 0 0 40px rgba(244,201,93,0.6), 0 0 80px rgba(200,16,46,0.4), 0 0 120px rgba(244,201,93,0.2);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: 6px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease 0.8s forwards;
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            margin-top: 25px;
+            color: rgba(255,255,255,0.7);
+            font-weight: 300;
+            letter-spacing: 4px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s ease 1.1s forwards;
+        }
+        .hero-cta {
+            margin-top: 45px;
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s ease 1.4s forwards;
+        }
+        .btn-primary, .btn-outline {
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: white;
+            border: none;
+            box-shadow: 0 4px 20px rgba(200,16,46,0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(200,16,46,0.6);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+        .btn-outline:hover {
+            background: rgba(244,201,93,0.1);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            animation: fadeUp 1s ease 1.8s forwards;
+            opacity: 0;
+        }
+        .scroll-indicator .mouse {
+            width: 24px;
+            height: 38px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 12px;
+            position: relative;
+        }
+        .scroll-indicator .mouse::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 2px;
+            animation: scrollDown 1.5s ease-in-out infinite;
+        }
+        @keyframes scrollDown {
+            0% { opacity: 1; top: 6px; }
+            100% { opacity: 0; top: 22px; }
+        }
+
+        section {
+            padding: 120px 5%;
+            position: relative;
+        }
+        .section-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .section-label::before, .section-label::after {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--red);
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            color: var(--gold);
+            line-height: 1.2;
+        }
+        .section-desc {
+            max-width: 600px;
+            margin: 20px auto 0;
+            color: rgba(255,255,255,0.6);
+            font-size: 1.05rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-scale.active { opacity: 1; transform: scale(1); }
+
+        #stats {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, rgba(200,16,46,0.15), rgba(244,201,93,0.08));
+            border-top: 1px solid rgba(244,201,93,0.1);
+            border-bottom: 1px solid rgba(244,201,93,0.1);
+        }
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(244,201,93,0.1);
+            transition: all 0.4s ease;
+        }
+        .stat-card:hover {
+            background: rgba(244,201,93,0.05);
+            border-color: rgba(244,201,93,0.3);
+            transform: translateY(-5px);
+        }
+        .stat-icon { font-size: 2rem; color: var(--gold); margin-bottom: 15px; }
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .stat-number span { color: var(--gold); }
+        .stat-label { font-size: 0.9rem; color: rgba(255,255,255,0.6); font-weight: 500; }
+
+        #about { background: var(--bg-dark); }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .about-image-wrapper img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            transition: transform 0.6s ease;
+        }
+        .about-image-wrapper:hover img { transform: scale(1.05); }
+        .about-image-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            border: 2px solid rgba(244,201,93,0.2);
+            pointer-events: none;
+        }
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .about-content p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 30px;
+        }
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: rgba(244,201,93,0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(244,201,93,0.1);
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+            transition: all 0.3s ease;
+        }
+        .about-feature:hover {
+            background: rgba(244,201,93,0.1);
+            border-color: rgba(244,201,93,0.25);
+        }
+        .about-feature i { color: var(--gold); font-size: 1.1rem; }
+
+        #history {
+            background: linear-gradient(180deg, var(--bg-dark), rgba(20,5,5,0.9), var(--bg-dark));
+        }
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding-left: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--red), var(--gold), var(--red));
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            padding-left: 40px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 8px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid var(--bg-dark);
+            box-shadow: 0 0 0 3px var(--gold), 0 0 20px rgba(244,201,93,0.3);
+            z-index: 1;
+        }
+        .timeline-year {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--red);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+        .timeline-desc {
+            color: rgba(255,255,255,0.65);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        #beauty { background: var(--bg-dark); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 16/10;
+            border: 2px solid rgba(244,201,93,0.1);
+            transition: all 0.5s ease;
+        }
+        .gallery-item:first-child {
+            grid-column: span 2;
+            aspect-ratio: 21/9;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item:hover {
+            border-color: var(--gold);
+            box-shadow: 0 20px 60px rgba(244,201,93,0.15);
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(6,0,15,0.9) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 6px;
+        }
+        .gallery-overlay p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+        .gallery-overlay .zoom-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(244,201,93,0.2);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover .zoom-icon { background: var(--gold); color: var(--bg-dark); }
+
+        #anthem {
+            background: linear-gradient(180deg, var(--bg-dark), rgba(20,5,5,0.95), var(--bg-dark));
+            text-align: center;
+        }
+        .video-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(200,16,46,0.3), 0 0 0 1px rgba(244,201,93,0.15);
+            aspect-ratio: 16/9;
+            background: #000;
+        }
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border: none;
+        }
+        .anthem-lyrics {
+            max-width: 700px;
+            margin: 50px auto 0;
+            padding: 30px;
+            background: rgba(244,201,93,0.03);
+            border: 1px solid rgba(244,201,93,0.1);
+            border-radius: 16px;
+        }
+        .anthem-lyrics p {
+            font-style: italic;
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            line-height: 2;
+        }
+        .anthem-lyrics .highlight {
+            color: var(--gold);
+            font-weight: 600;
+            font-style: normal;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 20000;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .lightbox.open { opacity: 1; pointer-events: all; }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 20px 80px rgba(0,0,0,0.8);
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+        .lightbox.open img { transform: scale(1); }
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .lightbox-close:hover { background: var(--red); border-color: var(--red); }
+        .lightbox-caption {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+        }
+
+        #quote {
+            padding: 100px 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        #quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Playfair Display', serif;
+            font-size: 20rem;
+            color: rgba(244,201,93,0.04);
+            line-height: 1;
+            pointer-events: none;
+        }
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            color: white;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        .quote-author {
+            margin-top: 25px;
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        footer {
+            background: #000;
+            padding: 80px 5% 40px;
+            text-align: center;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .footer-flag {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: flagWave 3s ease-in-out infinite;
+        }
+        @keyframes flagWave {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        .footer-sub { color: rgba(255,255,255,0.5); font-size: 0.9rem; }
+        .footer-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+        }
+        .footer-links a {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .footer-links a:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(244,201,93,0.08);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.3);
+            font-size: 0.85rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(200,16,46,0.4);
+        }
+        .back-to-top.visible { opacity: 1; transform: translateY(0); }
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(200,16,46,0.6);
+        }
+
+        @media (max-width: 1024px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-image-wrapper img { height: 400px; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(6,0,15,0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 20px;
+                gap: 4px;
+                border-bottom: 1px solid rgba(244,201,93,0.15);
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 12px 20px; }
+            .hamburger { display: flex; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item:first-child { grid-column: span 1; aspect-ratio: 16/10; }
+            .about-features { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+            .stat-number { font-size: 2rem; }
+            section { padding: 80px 5%; }
+            .timeline { padding-left: 30px; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .hero-cta { flex-direction: column; align-items: center; }
+            .btn-primary, .btn-outline { width: 100%; max-width: 280px; justify-content: center; }
+        }
+    </style>
+<link type="text/css" rel="stylesheet" id="dark-mode-custom-link"><link type="text/css" rel="stylesheet" id="dark-mode-general-link"><style lang="en" type="text/css" id="dark-mode-custom-style"></style><style lang="en" type="text/css" id="dark-mode-native-style"></style><style lang="en" type="text/css" id="dark-mode-native-sheet"></style></head>
+<body style="">
+
+    <div class="scroll-progress" id="scrollProgress" style="width: 49.0052%;"></div>
+    <canvas id="particles-canvas" width="1420" height="1411"></canvas>
+
+    <nav id="navbar" class="scrolled">
+        <div class="nav-content">
+            <div class="nav-logo">
+                <span class="star"><i class="fas fa-star"></i></span>
+                VIỆT NAM
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="https://win16032014.github.io/mycountry/#about" class="">Giới thiệu</a>
+                <a href="https://win16032014.github.io/mycountry/#history" class="active">Lịch sử</a>
+                <a href="https://win16032014.github.io/mycountry/#beauty" class="">Vẻ đẹp</a>
+                <a href="https://win16032014.github.io/mycountry/#anthem" class="">Quốc ca</a>
+            </div>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-text">
+            <div class="hero-badge">
+                <i class="fas fa-star" style="font-size:0.7rem;"></i>
+                ĐỘC LẬP - TỰ DO - HẠNH PHÚC
+                <i class="fas fa-star" style="font-size:0.7rem;"></i>
+            </div>
+            <h1>VIỆT NAM</h1>
+            <div class="neon-gold">ĐẤT NƯỚC HÙNG CƯƠNG</div>
+            <p class="hero-subtitle">Hào hùng • Kiên cường • Rực rỡ</p>
+            <div class="hero-cta">
+                <a href="https://win16032014.github.io/mycountry/#beauty" class="btn-primary"><i class="fas fa-images"></i> Khám phá vẻ đẹp</a>
+                <a href="https://win16032014.github.io/mycountry/#anthem" class="btn-outline"><i class="fas fa-music"></i> Nghe Quốc ca</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+            CUỘN XUỐNG
+        </div>
+    </header>
+
+    <section id="stats">
+        <div class="stats-grid">
+            <div class="stat-card reveal active" style="transition-delay: 0s;">
+                <div class="stat-icon"><i class="fas fa-landmark"></i></div>
+                <div class="stat-number" data-target="4000">4,000<span>+</span></div>
+                <div class="stat-label">Năm lịch sử</div>
+            </div>
+            <div class="stat-card reveal active" style="transition-delay: 0.1s;">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-number" data-target="54">54</div>
+                <div class="stat-label">Dân tộc anh em</div>
+            </div>
+            <div class="stat-card reveal active" style="transition-delay: 0.2s;">
+                <div class="stat-icon"><i class="fas fa-water"></i></div>
+                <div class="stat-number" data-target="3260">3,260<span>km</span></div>
+                <div class="stat-label">Đường bờ biển</div>
+            </div>
+            <div class="stat-card reveal active" style="transition-delay: 0.3s;">
+                <div class="stat-icon"><i class="fas fa-mountain-sun"></i></div>
+                <div class="stat-number" data-target="331">331<span>K km²</span></div>
+                <div class="stat-label">Diện tích</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-inner">
+            <div class="section-header reveal active">
+                <div class="section-label">Khám phá</div>
+                <h2>Giới Thiệu Việt Nam</h2>
+                <p class="section-desc">Mảnh đất hình chữ S với bề dày văn hóa và thiên nhiên tuyệt mỹ</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image-wrapper reveal-left active">
+                    <img src="./vietnam_files/87bda488-2446-4caf-860b-0a1a85d0ffd7.jpg" alt="Bản đồ Việt Nam lịch sử">
+                </div>
+                <div class="about-content reveal-right active">
+                    <h3>Quốc gia Đông Nam Á đầy tự hào</h3>
+                    <p>Việt Nam nằm ở trung tâm Đông Nam Á, với địa hình trải dài từ Bắc vào Nam, bao gồm đồng bằng, đồi núi, cao nguyên và hơn 3.000 hòn đảo lớn nhỏ.</p>
+                    <p>Với 54 dân tộc anh em cùng sống hòa thuận, Việt Nam sở hữu nền văn hóa đa dạng, phong phú — từ văn hóa truyền thống của các dân tộc thiểu số đến nhịp sống hiện đại của các đô thị lớn.</p>
+                    <div class="about-features">
+                        <div class="about-feature"><i class="fas fa-check-circle"></i> 8 Di sản UNESCO</div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i> 3.260 km bờ biển</div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i> 54 dân tộc anh em</div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i> 4000+ năm văn hiến</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="history">
+        <div class="section-inner">
+            <div class="section-header reveal active">
+                <div class="section-label">Hào hùng</div>
+                <h2>Lịch Sử Dân Tộc</h2>
+                <p class="section-desc">Hành trình hàng ngàn năm dựng nước và giữ nước</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item reveal-left active">
+                    <div class="timeline-year">2879 TCN</div>
+                    <div class="timeline-title">Các Vua Hùng Dựng Nước</div>
+                    <div class="timeline-desc">Lạc Long Quân kết hợp Âu Cơ sinh ra bách trứng, nở ra trăm người con — khởi nguồn của dân tộc Việt Nam. Các Vua Hùng lập nên nước Văn Lang, nền tảng của hàng ngàn năm lịch sử.</div>
+                </div>
+                <div class="timeline-item reveal-right active">
+                    <div class="timeline-year">938 — 968</div>
+                    <div class="timeline-title">Giành Độc Lập</div>
+                    <div class="timeline-desc">Ngô Quyền thắng trận Bạch Đằng (938), chấm dứt hơn nghìn năm Bắc thuộc. Tiếp theo, Đinh Bộ Lĩnh thống nhất đất nước, xưng Đế, đặt quốc hiệu là Đại Cồ Việt.</div>
+                </div>
+                <div class="timeline-item reveal-left active">
+                    <div class="timeline-year">1428 — 1527</div>
+                    <div class="timeline-title">Thời Hậu Lê Thịnh Trị</div>
+                    <div class="timeline-desc">Lê Lợi lãnh đạo cuộc khởi nghĩa Lam Sơn lasting 10 năm, đánh đuổi quân Minh, lập nên triều Hậu Lê. Đây được xem là thời kỳ phát triển rực rỡ nhất của feudal Việt Nam.</div>
+                </div>
+                <div class="timeline-item reveal-right active">
+                    <div class="timeline-year">1945</div>
+                    <div class="timeline-title">Tuyên Ngôn Độc Lập</div>
+                    <div class="timeline-desc">Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập tại Quảng trường Ba Đình, khai sinh ra nước Việt Nam Dân chủ Cộng hòa — nhà nước công nông đầu tiên ở Đông Nam Á.</div>
+                </div>
+                <div class="timeline-item reveal-left active">
+                    <div class="timeline-year">30/04/1975</div>
+                    <div class="timeline-title">Giải Phóng Miền Nam — Thống Nhất Đất Nước</div>
+                    <div class="timeline-desc">Chiến dịch Hồ Chí Minh lịch sử kết thúc thắng lợi, đánh dấu sự kiện trọng đại: đất nước Việt Nam hoàn toàn thống nhất, mở ra kỷ nguyên mới của độc lập và tự do.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="beauty">
+        <div class="section-inner">
+            <div class="section-header reveal active">
+                <div class="section-label">Tuyệt mỹ</div>
+                <h2>Vẻ Đẹp Việt Nam</h2>
+                <p class="section-desc">Từ núi rừng phía Bắc đến miền Tây sông nước, mỗi vùng đất đều mang một vẻ đẹp riêng</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal-scale active" onclick="openLightbox(this)">
+                    <img src="./vietnam_files/69b4dd1d-3e84-4e7f-85f6-8f74ec71cf90.jpg" alt="Cột cờ trên đỉnh núi" loading="lazy">
+                    <div class="gallery-overlay">
+                        <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                        <h3>Cột Cờ Đỉnh Núi</h3>
+                        <p>Biểu tượng chủ quyền thiêng liêng trên vùng đất biên cương</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal-scale active" style="transition-delay:0.1s;" onclick="openLightbox(this)">
+                    <img src="./vietnam_files/b4504dfb-506d-4492-84e7-412d0aee557b.jpg" alt="Thành phố hiện đại về đêm" loading="lazy">
+                    <div class="gallery-overlay">
+                        <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                        <h3>Đô Thị Hiện Đại</h3>
+                        <p>Đêm sáng rực rỡ bên dòng sông thơ mộng</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal-scale active" style="transition-delay:0.2s;" onclick="openLightbox(this)">
+                    <img src="./vietnam_files/2fe14e96-5caa-4406-8471-c031a1de25ff.jpg" alt="Phố cổ bên dòng sông" loading="lazy">
+                    <div class="gallery-overlay">
+                        <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                        <h3>Phố Cổ Hoàng Hôn</h3>
+                        <p>Thuyền thuyền trên sông, ánh đèn lung linh dưới hoàng hôn</p>
+                    </div>
+                </div>
+                <div class="gallery-item reveal-scale active" style="transition-delay:0.3s;" onclick="openLightbox(this)">
+                    <img src="./vietnam_files/ce50c285-d554-4fe7-a2b1-ec88785b9b7b.jpg" alt="Vịnh biển với các hòn đảo" loading="lazy">
+                    <div class="gallery-overlay">
+                        <div class="zoom-icon"><i class="fas fa-expand"></i></div>
+                        <h3>Vịnh Biển Kỳ Quan</h3>
+                        <p>Nước biển xanh ngọc bích, hàng ngàn hòn đảo tuyệt đẹp</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quote">
+        <div class="quote-text reveal active">"Không có gì quý hơn độc lập, tự do."</div>
+        <div class="quote-author reveal active" style="transition-delay:0.2s;">— HỒ CHÍ MINH</div>
+    </section>
+
+    <section id="anthem">
+        <div class="section-inner">
+            <div class="section-header reveal active">
+                <div class="section-label">Tự hào</div>
+                <h2>🎵 Quốc Ca — Tiến Quân Ca</h2>
+                <p class="section-desc">Bài hát của lòng yêu nước, của ý chí quật cường</p>
+            </div>
+            <div class="video-wrapper reveal-scale active">
+                <!-- Dùng file video local của bạn -->
+                <video controls="" preload="metadata">
+                    <source src="./YTSave_YouTube_QUOC-CA-VIET-NAM-Tien-Quan-Ca-Quoc-ca-nu_Media_gy7_kS8PJHo_002_720p.mp4" type="video/mp4">
+                    Trình duyệt của bạn không hỗ trợ phát video.
+                </video>
+            </div>
+            <div class="anthem-lyrics reveal active" style="transition-delay:0.2s;">
+                <p>
+                    <span class="highlight">Đoàn quân Việt Nam đi,</span><br>
+                    Chung lòng cứu quốc,<br>
+                    Bước chân dồn vang trên đường gập ghềnh xa...<br>
+                    Cờ in máu chiến thắng mang hồn nước,<br>
+                    Đời từ đây tươi thắm!<br><br>
+                    <span class="highlight">Tiến lên! Cùng tiến lên!</span><br>
+                    Nước non Việt Nam ta vững bền.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-flag">🇻🇳</div>
+        <div class="footer-title">Việt Nam — Đất Nước Tôi Yêu</div>
+        <p class="footer-sub">Độc lập • Tự do • Hạnh phúc</p>
+        <div class="footer-links">
+            <a href="https://win16032014.github.io/mycountry/#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://win16032014.github.io/mycountry/#" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://win16032014.github.io/mycountry/#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://win16032014.github.io/mycountry/#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <div class="footer-bottom">Thiết kế chuyên nghiệp • © 2025 Việt Nam Pride</div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+        <img id="lightboxImg" src="./vietnam_files/69b4dd1d-3e84-4e7f-85f6-8f74ec71cf90.jpg" alt="">
+        <div class="lightbox-caption" id="lightboxCaption">Cột Cờ Đỉnh Núi<br><span style="font-size:0.85rem;opacity:0.6;">Biểu tượng chủ quyền thiêng liêng trên vùng đất biên cương</span></div>
+    </div>
+
+    <button class="back-to-top visible" id="backToTop" onclick="window.scrollTo({top:0,behavior:&#39;smooth&#39;})">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const PARTICLE_COUNT = 60;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.color = Math.random() > 0.7 ? '#f4c95d' : '#c8102e';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        const scrollProgress = document.getElementById('scrollProgress');
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        function handleScroll() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            scrollProgress.style.width = (scrollTop / docHeight * 100) + '%';
+            navbar.classList.toggle('scrolled', scrollTop > 80);
+            backToTop.classList.toggle('visible', scrollTop > 600);
+
+            const sections = document.querySelectorAll('section[id]');
+            let current = '';
+            sections.forEach(s => { if (scrollTop >= s.offsetTop - 150) current = s.id; });
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+            });
+        }
+        window.addEventListener('scroll', handleScroll);
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+            document.getElementById('hamburger').classList.toggle('active');
+        }
+        document.querySelectorAll('.nav-links a').forEach(a => {
+            a.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+                document.getElementById('hamburger').classList.remove('active');
+            });
+        });
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => revealObserver.observe(el));
+
+        let countersAnimated = false;
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !countersAnimated) {
+                    countersAnimated = true;
+                    document.querySelectorAll('.stat-number').forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        const suffix = counter.querySelector('span') ? counter.querySelector('span').textContent : '';
+                        const duration = 2000;
+                        const start = performance.now();
+                        function update(now) {
+                            const progress = Math.min((now - start) / duration, 1);
+                            const ease = 1 - Math.pow(1 - progress, 3);
+                            counter.innerHTML = Math.floor(ease * target).toLocaleString() + (suffix ? '<span>' + suffix + '</span>' : '');
+                            if (progress < 1) requestAnimationFrame(update);
+                        }
+                        requestAnimationFrame(update);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+        counterObserver.observe(document.getElementById('stats'));
+
+        function openLightbox(item) {
+            const img = item.querySelector('img');
+            const h3 = item.querySelector('h3');
+            const p = item.querySelector('.gallery-overlay p');
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightboxCaption').innerHTML = (h3 ? h3.textContent : '') + (p ? '<br><span style="font-size:0.85rem;opacity:0.6;">' + p.textContent + '</span>' : '');
+            document.getElementById('lightbox').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                const t = document.querySelector(this.getAttribute('href'));
+                if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+            });
+        });
+
+        handleScroll();
+    </script>
+
+</body></html>
